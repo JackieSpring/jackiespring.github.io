@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework 8 &mdash; Statistics</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jacquard+12&family=DotGothic16&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <script defer src="/assets/js/hw8.js"></script>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container">
+      <a class="nav-brand" href="/">jackiespring.github.io</a>
+      <ul class="nav-links">
+        <li><a href="/statistics/" class="active">Statistics</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="tip" id="tip" role="tooltip"></div>
+
+  <main class="container container-wide hw-page">
+    <h1 class="h1">Homework 8</h1>
+    <p class="lede">Correlation and regression. The page defines correlation, derives the coefficients a and b of the regression line, computes both regression lines for a dataset and checks that r is the geometric mean of the two slopes. It ends with the proof that independent variables are uncorrelated. Everything runs in your browser.</p>
+
+    <div class="tiles">
+      <div class="tile"><div class="l">Correlation r</div><div class="v" id="t-r">…</div><div class="n">of the dataset in Section 3</div></div>
+      <div class="tile"><div class="l">Slope y on x</div><div class="v" id="t-byx">…</div><div class="n">b<sub>yx</sub> = S<sub>xy</sub>/S<sub>xx</sub></div></div>
+      <div class="tile"><div class="l">Slope x on y</div><div class="v" id="t-bxy">…</div><div class="n">b<sub>xy</sub> = S<sub>xy</sub>/S<sub>yy</sub></div></div>
+      <div class="tile"><div class="l">Geometric-mean check</div><div class="v" id="t-chk">…</div><div class="n">r = sgn&middot;&radic;(b<sub>yx</sub>b<sub>xy</sub>) and b<sub>yx</sub>b<sub>xy</sub> = r&sup2;</div></div>
+    </div>
+
+    <nav class="hw-toc" aria-label="Sections">
+      <a href="#corr">1 · Correlation</a><a href="#reg">2 · Regression</a><a href="#lines">3 · Two regression lines</a><a href="#indep">4 · Independence</a>
+    </nav>
+
+    <!-- ====================== CORRELATION ====================== -->
+    <section id="corr">
+      <h2><span class="kicker">Section 1</span>Correlation</h2>
+      <div class="grid g2" style="align-items: start">
+        <div class="panel">
+          <h3 style="margin-top: 0">Random variables X, Y with finite variances</h3>
+          <div class="stack wrap">
+            <div class="eq">Cov(X,Y) = E[(X − μ<sub>X</sub>)(Y − μ<sub>Y</sub>)] = E[XY] − μ<sub>X</sub>μ<sub>Y</sub></div>
+            <div class="eq">ρ = Cov(X,Y) / (σ<sub>X</sub>σ<sub>Y</sub>)</div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 style="margin-top: 0">Dataset (x<sub>i</sub>, y<sub>i</sub>), i = 1…n</h3>
+          <div class="stack wrap">
+            <div class="eq">S<sub>xx</sub> = Σ(x<sub>i</sub> − x̄)², S<sub>yy</sub> = Σ(y<sub>i</sub> − ȳ)², S<sub>xy</sub> = Σ(x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ)</div>
+            <div class="eq">r = S<sub>xy</sub> / √(S<sub>xx</sub> S<sub>yy</sub>)</div>
+          </div>
+        </div>
+      </div>
+      <p class="sub">The covariance is positive when X and Y tend to lie on the same side of their means and negative when they tend to lie on opposite sides. Dividing by &sigma;<sub>X</sub>&sigma;<sub>Y</sub> removes the units, so &rho; does not change when X and Y are rescaled by positive factors. It always satisfies &minus;1 &le; &rho; &le; 1 (Section 2). It measures <i>linear</i> association only: &rho; = &plusmn;1 exactly when Y = a + bX, while &rho; = 0 means no linear trend, which is weaker than independence (Section 4).</p>
+    </section>
+
+    <!-- ====================== REGRESSION ====================== -->
+    <section id="reg">
+      <h2><span class="kicker">Section 2</span>Regression: finding a and b</h2>
+      <p class="sub">Predict Y by the line a + bX and choose a and b to minimize the mean squared error. Assume &sigma;<sub>X</sub> &gt; 0.</p>
+      <div class="grid g2" style="align-items: start">
+        <div class="panel">
+          <h3 style="margin-top: 0">First-order conditions</h3>
+          <div class="stack wrap">
+            <div class="eq">Q(a,b) = E[(Y − a − bX)²]</div>
+            <div class="eq">∂Q/∂a = −2E[Y − a − bX] = 0 ⇒ <b>a = μ<sub>Y</sub> − bμ<sub>X</sub></b> (1)</div>
+            <div class="eq">∂Q/∂b = −2E[X(Y − a − bX)] = 0 ⇒ E[XY] − aμ<sub>X</sub> − bE[X²] = 0 (2)</div>
+            <div class="eq">(1) in (2): (E[XY] − μ<sub>X</sub>μ<sub>Y</sub>) − b(E[X²] − μ<sub>X</sub>²) = 0</div>
+            <div class="eq">Cov(X,Y) − b·σ<sub>X</sub>² = 0 ⇒ <b>b = Cov(X,Y)/σ<sub>X</sub>² = ρσ<sub>Y</sub>/σ<sub>X</sub></b></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 style="margin-top: 0">It is the minimum</h3>
+          <div class="stack wrap">
+            <div class="eq">Hessian of Q = 2·[[1, μ<sub>X</sub>], [μ<sub>X</sub>, E[X²]]]</div>
+            <div class="eq">det = 4(E[X²] − μ<sub>X</sub>²) = 4σ<sub>X</sub>² &gt; 0, trace &gt; 0</div>
+            <div class="eq">⇒ positive definite: Q is strictly convex, the critical point is the unique global minimum</div>
+          </div>
+          <h3>Minimum value</h3>
+          <div class="stack wrap">
+            <div class="eq">Y − a − bX = (Y − μ<sub>Y</sub>) − b(X − μ<sub>X</sub>)</div>
+            <div class="eq">Q<sub>min</sub> = σ<sub>Y</sub>² − 2b·Cov + b²σ<sub>X</sub>² = σ<sub>Y</sub>² − Cov²/σ<sub>X</sub>² = <b>σ<sub>Y</sub>²(1 − ρ²)</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="callout">
+        <p><b>Regression line:</b> y = &mu;<sub>Y</sub> + &rho;(&sigma;<sub>Y</sub>/&sigma;<sub>X</sub>)(x &minus; &mu;<sub>X</sub>), equivalently (y &minus; &mu;<sub>Y</sub>)/&sigma;<sub>Y</sub> = &rho;&middot;(x &minus; &mu;<sub>X</sub>)/&sigma;<sub>X</sub>. It passes through (&mu;<sub>X</sub>, &mu;<sub>Y</sub>), and in standardized units its slope is &rho; itself.</p>
+        <p>Since Q<sub>min</sub> &ge; 0, &rho;&sup2; &le; 1, which proves |&rho;| &le; 1. The share &rho;&sup2; of Var(Y) is explained by the line, and &rho; = &plusmn;1 exactly when the error is zero, that is Y = a + bX.</p>
+      </div>
+      <p class="sub">For a dataset the same computation, applied to the empirical distribution (minimize &Sigma;(y<sub>i</sub> &minus; a &minus; bx<sub>i</sub>)&sup2;), gives b = S<sub>xy</sub>/S<sub>xx</sub> and a = &ybar; &minus; b&middot;&xbar;.</p>
+    </section>
+
+    <!-- ====================== TWO LINES ====================== -->
+    <section id="lines">
+      <h2><span class="kicker">Section 3</span>The two regression lines of a dataset</h2>
+      <div class="panel">
+        <div class="stack wrap">
+          <div class="eq">y on x: y = a<sub>yx</sub> + b<sub>yx</sub>x, b<sub>yx</sub> = S<sub>xy</sub>/S<sub>xx</sub>, a<sub>yx</sub> = ȳ − b<sub>yx</sub>x̄</div>
+          <div class="eq">x on y: x = a<sub>xy</sub> + b<sub>xy</sub>y, b<sub>xy</sub> = S<sub>xy</sub>/S<sub>yy</sub>, a<sub>xy</sub> = x̄ − b<sub>xy</sub>ȳ  (roles of x and y exchanged)</div>
+          <div class="eq">b<sub>yx</sub> · b<sub>xy</sub> = S<sub>xy</sub>² / (S<sub>xx</sub>S<sub>yy</sub>) = r²</div>
+          <div class="eq">S<sub>xx</sub>, S<sub>yy</sub> &gt; 0 ⇒ both slopes have the sign of S<sub>xy</sub>, i.e. of r</div>
+          <div class="eq"><b>r = sgn(b<sub>yx</sub>) · √(b<sub>yx</sub> · b<sub>xy</sub>)</b>: the geometric mean of the two slopes, with their common sign</div>
+        </div>
+        <p class="sub" style="margin: var(--space-2) 0 0">Both lines pass through (x&#772;, y&#772;). They coincide exactly when |r| = 1; when r = 0 one is horizontal and the other vertical.</p>
+      </div>
+
+      <div class="grid g2" style="align-items: start">
+        <figure class="fig"><div id="plot"></div>
+          <div class="legend"><span><i class="dot"></i>data</span><span><i class="ln" style="border-color: var(--s1)"></i>y on x</span><span><i class="ln d" style="border-color: var(--s2)"></i>x on y</span><span>&#9675; (x&#772;, y&#772;)</span></div>
+        </figure>
+        <div>
+          <div class="panel">
+            <div class="seg" role="group" aria-label="Example datasets" id="pre" style="margin-bottom: var(--space-2)">
+              <button type="button" data-k="pos" aria-pressed="true">Positive</button>
+              <button type="button" data-k="neg" aria-pressed="false">Negative</button>
+              <button type="button" data-k="sq" aria-pressed="false">Y = X², r = 0</button>
+            </div>
+            <div class="ctl" id="gen">
+              <label for="shape">Generator: shape
+                <select id="shape"><option value="lin">Linear</option><option value="quad">Quadratic (dependent, r ≈ 0)</option><option value="out">Linear + one outlier</option></select></label>
+              <label for="gn">Points
+                <select id="gn"><option>10</option><option selected>30</option><option>100</option><option>300</option></select></label>
+              <label for="grho">Target correlation <span id="grhoOut">0.70</span>
+                <input id="grho" type="range" min="-0.99" max="0.99" step="0.01" value="0.7"></label>
+              <button class="btn primary" id="genBtn" type="button">Generate</button>
+            </div>
+            <label class="small" for="data" style="display: block; margin-bottom: var(--space-1)">Dataset: one pair &ldquo;x y&rdquo; per line (edit or paste any data)</label>
+            <textarea id="data" rows="6" spellcheck="false"></textarea>
+          </div>
+          <div class="tbl-wrap keep"><table><tbody id="res"></tbody></table></div>
+          <div class="row" id="chk"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== INDEPENDENCE ====================== -->
+    <section id="indep">
+      <h2><span class="kicker">Section 4</span>Independence implies uncorrelation</h2>
+      <div class="panel">
+        <p><b>Claim.</b> If X and Y are independent with finite variances, then Cov(X,Y) = 0, hence &rho; = 0 (when &sigma;<sub>X</sub>, &sigma;<sub>Y</sub> &gt; 0).</p>
+        <div class="stack wrap">
+          <div class="eq">Cov(X,Y) = E[XY − μ<sub>Y</sub>X − μ<sub>X</sub>Y + μ<sub>X</sub>μ<sub>Y</sub>] = E[XY] − μ<sub>X</sub>μ<sub>Y</sub></div>
+          <div class="eq">independence ⇒ f(x,y) = f<sub>X</sub>(x) f<sub>Y</sub>(y) (joint density, or pmf with sums)</div>
+          <div class="eq">E[XY] = ∫∫ xy f<sub>X</sub>(x) f<sub>Y</sub>(y) dx dy = (∫ x f<sub>X</sub>(x) dx)(∫ y f<sub>Y</sub>(y) dy) = μ<sub>X</sub>μ<sub>Y</sub></div>
+          <div class="eq">⇒ Cov(X,Y) = μ<sub>X</sub>μ<sub>Y</sub> − μ<sub>X</sub>μ<sub>Y</sub> = 0 ∎</div>
+        </div>
+        <p class="sub" style="margin: var(--space-2) 0 0">The integrals are finite: finite variances give E|X|, E|Y| &lt; &infin;, and the same factorization gives E|XY| = E|X|&middot;E|Y| &lt; &infin;, which justifies splitting the double integral (Fubini).</p>
+      </div>
+      <div class="callout">
+        <p><b>The converse is false.</b> Let X be uniform on {&minus;1, 0, 1} and Y = X&sup2;. Then E[X] = 0 and E[XY] = E[X&sup3;] = 0, so Cov(X,Y) = 0. But Y is a function of X: P(Y = 0 | X = 0) = 1 while P(Y = 0) = 1/3. The dataset &ldquo;Y = X&sup2;&rdquo; in Section 3 shows it: r = 0 and both regression lines are flat, yet y is determined by x.</p>
+      </div>
+    </section>
+
+    <a class="back-link" href="/statistics/">&larr; Back to Statistics</a>
+  </main>
+</body>
+</html>

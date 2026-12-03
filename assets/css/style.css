@@ -794,3 +794,8 @@ svg .lbl { fill: var(--muted); font-size: 10.5px; }
 /* Homework 6: contingency tables (total rows, highlighted cell) */
 .hw-page tr.tot td { background: var(--panel2); color: var(--ink); }
 .hw-page td.hi { background: var(--accent-soft); color: var(--accent); }
+
+/* Homework 8: scatter legend dot, slider output */
+.legend i.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink2); opacity: 0.75; }
+.ctl label span#grhoOut { color: var(--accent); }
+.hw-page .tbl-wrap td:first-child { white-space: nowrap; }
